@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($ErrorActionPreference='Stop'; foreach \\($f in 'Get-CmdAutorun.ps1','Set-CmdAutorun.ps1','Undo-CmdAutorun.ps1'\\) { $p = \"D:\\\\FermentoRoyal\\\\$f\"; $tokens=$null; $errors=$null; [System.Management.Automation.Language.Parser]::ParseFile\\($p,[ref]$tokens,[ref]$errors\\) | Out-Null; if \\($errors.Count -gt 0\\) { Write-Output \"${f}: ERROS -> $\\($errors -join '; '\\)\" } else { Write-Output \"${f}: OK\" } })",
+      "Bash(command -v pwsh)",
+      "Bash(pwsh -NoProfile -File \"/d/FermentoRoyal/Get-CmdAutorun.ps1\")",
+      "Bash(pwsh -NoProfile -File \"./Set-CmdAutorun.ps1\")",
+      "Bash(pwsh -NoProfile -File \"./Get-CmdAutorun.ps1\")",
+      "Bash(cmd.exe /c fermento-royal.bat)",
+      "Bash(pwsh -NoProfile -File \"./Undo-CmdAutorun.ps1\")"
+    ]
+  }
+}
